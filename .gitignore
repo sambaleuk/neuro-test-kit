@@ -1,0 +1,9 @@
+# Rapports générés
+/reports/*
+!/reports/.gitkeep
+# PRD-tests générés à la racine
+/prd-test-*.md
+# Divers
+.DS_Store
+node_modules/
+*.log

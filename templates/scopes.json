@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "scopes": {
+    "qa": {
+      "skill": "qa-functional",
+      "objectif": "Prouver la conformité de la feature à chaque critère de la PRD source.",
+      "axes_matrice": ["Critère PRD", "Cas (nominal/limite)", "Préconditions", "Action", "Résultat attendu"],
+      "preuves": "Screenshot horodaté de l'état final + route exacte + log si transition d'état.",
+      "critere_sortie": "100% des critères PRD couverts, 100% des cas bloquants PASS, FAIL triés par criticité."
+    },
+    "bug": {
+      "skill": "bug-hunt",
+      "objectif": "Découvrir les défauts du flow sous usage réel puis adversarial.",
+      "axes_matrice": ["Vecteur (vide/hors bornes/concurrence/réseau dégradé/retour arrière)", "Cible", "Déclencheur", "Comportement attendu"],
+      "preuves": "Repro numérotée + screenshot ou vidéo + log console + payload réseau.",
+      "critere_sortie": "Tous les vecteurs exécutés et tracés; chaque anomalie a une repro vérifiée 2x ou est marquée 'à confirmer'."
+    },
+    "ux": {
+      "skill": "ux-audit",
+      "objectif": "Mesurer la friction du parcours pour un persona contre Nielsen + accessibilité + design system.",
+      "axes_matrice": ["Étape du parcours", "Heuristique ou règle évaluée", "Critère de réussite", "Impact si échec"],
+      "preuves": "Screenshot annoté + règle référencée.",
+      "critere_sortie": "Parcours joué de bout en bout; frictions triées par impact; défaut séparé de préférence."
+    },
+    "security": {
+      "skill": "security-review",
+      "objectif": "Identifier les vulnérabilités du module selon OWASP Top 10, en audit, sans exploitation.",
+      "axes_matrice": ["Catégorie OWASP", "Surface (entrée/authz/secret/dépendance)", "Vérification", "État sécurisé attendu"],
+      "preuves": "`ichier:ligne + extrait concerné + référence OWASP/CWE.",
+      "critere_sortie": "Chaque catégorie OWASP couverte; 0 finding critique non remédié; findings triés par sévérité; aucun code d'exploitation."
+    },
+    "perf": {
+      "skill": "perf-audit",
+      "objectif": "Vérifier que les métriques de performance tiennent leurs budgets.",
+      "axes_matrice": ["Métrique (LCP/INP/CLS/TTI/poids/requêtes)", "Budget", "Condition réseau", "Seuil"],
+      "preuves": "Rapport Lighthouse + trace.",
+      "critere_sortie": "Toutes les métriques du budget mesurées; dépassements triés par écart."
+    },
+    "data": {
+      "skill": "data-integrity",
+      "objectif": "Vérifier que les invariants métier tiennent avant et après opération.",
+      "axes_matrice": ["Entité", "Invariant", "Opération", "État attendu"],
+      "preuves": "Requête de vérification + résultat avant/après.",
+      "critere_sortie": "Tous les invariants vérifiés; aucune violation sans requête reproductible."
+    },
+    "i18n": {
+      "skill": "i18n-audit",
+      "objectif": "Vérifier que l'interface tient dans chaque locale cible.",
+      "axes_matrice": ["Locale", "Écran", "Élément", "Attendu (format, sens, troncature)"],
+      "preuves": "Screenshot par locale.",
+      "critere_sortie": "Chaque locale jouée intégralement; anomalies groupées par locale puis gravité."
+    }
+  }
+}
